@@ -1,32 +1,42 @@
-# Agents
+# Agent registry for elements
 
-Repository leveraged agent harness features. The `.agents` directory is the source of truth. Agent-specific directories keep only local config and relative symlinks into this directory.
+Every agent-shaped definition in this repository, brought up to the hotel standard:
 
-## Features
+| Agent | Kind | Source |
+|---|---|---|
+| agent-availability-report | skill-package | `.agents/skills/agent-availability-report/SKILL.md` |
+| agent-debug-ci | skill-package | `.agents/skills/agent-debug-ci/SKILL.md` |
+| agent-dependencies | skill-package | `.agents/skills/agent-dependencies/SKILL.md` |
+| agent-starters | skill-package | `.agents/skills/agent-starters/SKILL.md` |
+| agent-upkeep | skill-package | `.agents/skills/agent-upkeep/SKILL.md` |
+| agent-web-modernization | skill-package | `.agents/skills/agent-web-modernization/SKILL.md` |
+| audit-accessibility | skill-package | `.agents/skills/audit-accessibility/SKILL.md` |
+| audit-ci | skill-package | `.agents/skills/audit-ci/SKILL.md` |
+| audit-code | skill-package | `.agents/skills/audit-code/SKILL.md` |
+| audit-consolidation | skill-package | `.agents/skills/audit-consolidation/SKILL.md` |
+| audit-simplification | skill-package | `.agents/skills/audit-simplification/SKILL.md` |
+| authoring-benchmarks | skill-package | `.agents/skills/authoring-benchmarks/SKILL.md` |
+| authoring-components | skill-package | `.agents/skills/authoring-components/SKILL.md` |
+| authoring-documentation | skill-package | `.agents/skills/authoring-documentation/SKILL.md` |
+| authoring-examples | skill-package | `.agents/skills/authoring-examples/SKILL.md` |
+| authoring-patterns | skill-package | `.agents/skills/authoring-patterns/SKILL.md` |
+| authoring-projects | skill-package | `.agents/skills/authoring-projects/SKILL.md` |
+| authoring-tests | skill-package | `.agents/skills/authoring-tests/SKILL.md` |
+| authoring-typescript | skill-package | `.agents/skills/authoring-typescript/SKILL.md` |
+| elements | skill-package | `.agents/skills/elements/SKILL.md` |
+| github-dependabot | skill-package | `.agents/skills/github-dependabot/SKILL.md` |
+| guidance-api-design | skill-package | `.agents/skills/guidance-api-design/SKILL.md` |
+| guidance-build-system | skill-package | `.agents/skills/guidance-build-system/SKILL.md` |
+| guidance-webgpu-performance | skill-package | `.agents/skills/guidance-webgpu-performance/SKILL.md` |
+| summarize-releases | skill-package | `.agents/skills/summarize-releases/SKILL.md` |
+| summarize-video-releases | skill-package | `.agents/skills/summarize-video-releases/SKILL.md` |
+| troubleshooting | skill-package | `.agents/skills/troubleshooting/SKILL.md` |
 
-Legend: ✅ supported | ⚠️ non-standard | ❌ blocked | ➖ not applicable
+## Standard
 
-| Feature | Claude Code | Codex | Cursor | Open Code | Pi |
-| --- | --- | --- | --- | --- | --- |
-| **AGENTS.md** | ✅ [release](https://github.com/anthropics/claude-code/releases/tag/v2.1.277) - 2.1.277+ | ✅ [docs](https://developers.openai.com/codex/guides/agents-md) | ✅ [docs](https://cursor.com/docs/rules) | ✅ [docs](https://opencode.ai/docs/rules/) | ✅ [docs](https://pi.dev/docs/latest/usage#context-files) |
-| **.agents/skills** | ⚠️ [issue](https://github.com/anthropics/claude-code/issues/31005) - `.claude/skills` (symlink) | ✅ [docs](https://developers.openai.com/codex/skills) | ✅ [docs](https://cursor.com/docs/skills) | ✅ [docs](https://opencode.ai/docs/skills) | ✅ [docs](https://pi.dev/docs/latest/skills) |
-| **.agents/mcp.json** | ⚠️ [docs](https://code.claude.com/docs/en/mcp) - `.mcp.json` (symlink) | ⚠️ [docs](https://developers.openai.com/codex/mcp) - `.codex/config.toml` | ⚠️ [docs](https://cursor.com/docs/mcp) - `.cursor/mcp.json` (symlink) | ✅ [extension](https://opencode.ai/docs/plugins/) | ✅ [extension](https://pi.dev/docs/latest/extensions) |
-| **.agents/hooks.json** | ⚠️ [docs](https://code.claude.com/docs/en/hooks) - `.claude/settings.json` | ⚠️ [docs](https://developers.openai.com/codex/hooks) - `.codex/hooks.json` (symlink) | ⚠️ [docs](https://cursor.com/docs/hooks) - `.cursor/hooks.json` | ✅ [extension](https://opencode.ai/docs/plugins/) | ✅ [extension](https://pi.dev/docs/latest/extensions) |
-| **Language Server Protocol** | ⚠️ [docs](https://code.claude.com/docs/en/tools-reference#lsp-tool-behavior) - plugin required; unavailable in cloud sessions | ❌ [issue](https://github.com/openai/codex/issues/8745) | ✅ [docs](https://docs.cursor.com/context/) | ✅ [docs](https://opencode.ai/docs/lsp/) | ✅ [extension](https://pi.dev/docs/latest/extensions) |
-| **MCP Apps/UI** | ✅ [docs](https://claude.com/docs/connectors/building/mcp-apps/getting-started) (desktop) | ⚠️ [docs](https://learn.chatgpt.com/docs/plugins) - desktop only | ✅ [docs](https://cursor.com/changelog/2-6) | ➖ cli | ➖ cli |
+Each agent in this registry operates at the standard of a Stanford/MIT PhD in its exact area,
+with deep domain skills in its specialty - not a generic role description.
+Evidence-based claims, provenance on numbers, unknowns stated, escalation through the reporting line.
 
-## Hook Events
-
-All platforms call the same hook scripts. Event names and tool filters differ by platform.
-
-| Purpose | Shared script | Claude Code | Codex | Cursor |
-| --- | --- | --- | --- | --- |
-| Session setup | `.agents/hooks/session-start.sh` | `SessionStart` + `startup` | `SessionStart` + `^startup$` | `sessionStart` |
-| Shell guard | `.agents/hooks/pre-tool-use-bash.sh` | `PreToolUse` + `Bash` | `PreToolUse` + `^Bash$` | `preToolUse` + `Shell` |
-| Write guard | `.agents/hooks/pre-tool-use-edit-write.sh` | `PreToolUse` + `Edit\|Write` | `PreToolUse` + `Edit\|Write` | `preToolUse` + `Write` |
-| Format and lint | `.agents/hooks/post-tool-use-edit-write.sh` | `PostToolUse` + `Edit\|Write` | `PostToolUse` + `Edit\|Write` | `postToolUse` + `Write\|Edit` |
-| End-of-turn checks | `.agents/hooks/stop.sh` | `Stop` | `Stop` | `stop` |
-
-## Standardization Tracking
-
-- https://github.com/modelcontextprotocol/modelcontextprotocol/issues/292
+Part of the company-wide roster aggregation: every agent from every repo and organization
+appears in the agent hotel (TataMinions/hq-tata-minions PR #5).
